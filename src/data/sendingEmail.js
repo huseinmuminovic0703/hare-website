@@ -51,9 +51,9 @@ export const useForm = () => {
 
       return emailjs.send(
         "service_3aolhce",
-        "template_32xdeiq",
+        "template_nnykrnj",
         templateParams,
-        "RHAKTWLS8h2tZ7Wmg"
+        "jNOHxSLA9uMlUbcpU"
       );
     });
 
