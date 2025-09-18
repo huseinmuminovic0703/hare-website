@@ -30,3 +30,4 @@ const Notification = ({ message, type = 'success', isVisible, onClose }) => {
 };
 
 export default Notification;
+

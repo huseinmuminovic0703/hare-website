@@ -52,15 +52,8 @@ const ContactUs = () => {
   }, []);
 
   return (
-    <>
-      <Notification
-        message={notification.message}
-        type={notification.type}
-        isVisible={notification.show}
-        onClose={closeNotification}
-      />
-      <div className={`${classes.ContactUs}`} id="contactSec">
-        <h2 data-aos="fade-down">CONTACT</h2>
+    <div className={`${classes.ContactUs}`} id="contactSec">
+      <h2 data-aos="fade-down">CONTACT</h2>
       <p data-aos="fade-down" className={classes.text}>
         <span>If you have a question or would like to request a quote,</span>
         <span>
@@ -68,6 +61,43 @@ const ContactUs = () => {
           send an email to: <a href="mailto:info@gearminds.com" className={classes.emailLink}><strong>info@gearminds.com</strong></a>
         </span>
       </p>
+      <form onSubmit={sendEmail} className={classes.contactForm}>
+        <input
+          onChange={(e) => setName(e.target.value)}
+          value={name}
+          type="text"
+          id="name"
+          name="name"
+          placeholder="Name"
+          className={errors.name ? classes.errorInput : ""}
+        />
+        {errors.name && <p className={classes.errorMessage}>{errors.name}</p>}
+        <input
+          value={email}
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Email"
+          onChange={(e) => setEmail(e.target.value)}
+          className={errors.email ? classes.errorInput : ""}
+        />
+        {errors.email && <p className={classes.errorMessage}>{errors.email}</p>}
+        <textarea
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          id="message"
+          name="message"
+          rows="7"
+          placeholder="Message"
+          className={errors.message ? classes.errorInput : ""}
+        ></textarea>
+        {errors.message && (
+          <p className={classes.errorMessage}>{errors.message}</p>
+        )}
+        <button type="submit" className={classes.viewButton}>
+          SEND MESSAGE
+        </button>
+      </form>
       <SocialIcons />
       <div className={classes.backgroundCubes}>
         {fixedCubePositions.map((position, index) => {
@@ -86,8 +116,13 @@ const ContactUs = () => {
           );
         })}
       </div>
-      </div>
-    </>
+      <Notification
+        message={notification.message}
+        type={notification.type}
+        isVisible={notification.show}
+        onClose={closeNotification}
+      />
+    </div>
   );
 };
 

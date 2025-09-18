@@ -43,6 +43,11 @@
   overflow: hidden;
 }
 
+.aboutus > *:not(.backgroundCubes) {
+  position: relative;
+  z-index: 10;
+}
+
 .aboutush1 {
   color: #ffffffd0;
   margin-top: 4.375rem;
@@ -82,6 +87,8 @@
   border-radius: 3.125rem;
   transition: transform 0.3s ease-in-out, background-color 0.3s ease;
   border: solid 0.313rem #ffffff;
+  position: relative;
+  z-index: 10;
 }
 
 .viewButton:hover {
@@ -93,6 +100,8 @@
   justify-content: center;
   width: 100%;
   margin-top: 5rem;
+  position: relative;
+  z-index: 10;
 }
 
 .scrollCircleView {
@@ -119,6 +128,8 @@
   margin: 3rem auto;
   max-width: 90%;
   flex-wrap: wrap;
+  position: relative;
+  z-index: 10;
 }
 
 .teamMemberBox {
@@ -259,7 +270,7 @@
   left: 0;
   width: 100%;
   height: 100%;
-  z-index: 0.2;
+  z-index: 1;
   pointer-events: none;
   overflow: hidden;
   display: flex;

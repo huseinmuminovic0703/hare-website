@@ -17,15 +17,8 @@ const ContactWhite = () => {
   } = useForm();
 
   return (
-    <>
-      <Notification
-        message={notification.message}
-        type={notification.type}
-        isVisible={notification.show}
-        onClose={closeNotification}
-      />
-      <div className={styles.contactUs} id="contactSec">
-        <h2>CONTACT</h2>
+    <div className={styles.contactUs} id="contactSec">
+      <h2>CONTACT</h2>
       <p className={styles.text}>
         <span>If you have a question or would like to request a quote,</span>
         <span>
@@ -71,8 +64,13 @@ const ContactWhite = () => {
         </button>
       </form>
       <SocialIcons />
-      </div>
-    </>
+      <Notification
+        message={notification.message}
+        type={notification.type}
+        isVisible={notification.show}
+        onClose={closeNotification}
+      />
+    </div>
   );
 };
 export default ContactWhite

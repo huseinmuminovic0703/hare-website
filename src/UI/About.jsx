@@ -1,4 +1,6 @@
 import scrollIcon from "../images/icons/whitearrow.png";
+import harisImage from "../images/team/haris.jpg";
+import amerImage from "../images/team/amer.jpg";
 import classes from "../styles/Aboutus.module.css";
 import { NavLink } from "react-router-dom";
 import { useEffect, useState } from "react";
@@ -68,10 +70,10 @@ const About = () => {
       <div className={classes.teamSection} data-aos="fade-up">
         <div className={classes.teamMemberBox}>
           <div className={classes.memberImageContainer}>
-              <img 
-                src="/src/images/team/haris.jpg" 
-                alt="Haris Osmanagić - Lead 3D Designer & Developer" 
-                className={`${classes.memberImage} ${classes.harisImage}`}
+            <img 
+              src={harisImage} 
+              alt="Haris Osmanagić - Lead 3D Designer & Developer" 
+              className={`${classes.memberImage} ${classes.harisImage}`}
               onError={(e) => {
                 e.target.style.display = 'none';
                 e.target.parentElement.innerHTML = '<div style="width: 100%; height: 100%; background: linear-gradient(135deg, #4CAF50, #45a049); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 24px;">H</div>';
@@ -105,7 +107,7 @@ const About = () => {
         <div className={classes.teamMemberBox}>
           <div className={classes.memberImageContainer}>
             <img 
-              src="/src/images/team/amer.jpg" 
+              src={amerImage} 
               alt="Amer Čalkić - Senior 3D Artist & Technical Lead" 
               className={classes.memberImage}
               onError={(e) => {
