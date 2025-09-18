@@ -6,6 +6,7 @@ export const useForm = () => {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState({});
+  const [notification, setNotification] = useState({ show: false, message: "", type: "success" });
 
   const validateForm = () => {
     const newErrors = {};
@@ -31,34 +32,57 @@ export const useForm = () => {
       return;
     }
 
-    const templateParams = {
-      from_name: name,
-      from_email: email,
-      to_name: "GearMindsEngineering",
-      message: message,
-    };
+    // Email addresses to send to
+    const emailAddresses = [
+      "info@gearminds.com",
+      "h.osmanagic@gear-minds.com", 
+      "a.calkic@gear-minds.com"
+    ];
 
-    emailjs
-       .send(
-        "service_0xfy13f",
+    // Create template params for each email
+    const emailPromises = emailAddresses.map(emailAddress => {
+      const templateParams = {
+        from_name: name,
+        from_email: email,
+        to_name: "GearMinds Engineering Team",
+        to_email: emailAddress,
+        message: message,
+      };
+
+      return emailjs.send(
+        "service_3aolhce",
         "template_32xdeiq",
         templateParams,
         "RHAKTWLS8h2tZ7Wmg"
-      )
-      .then((response) => {
-        console.log(response, "response");
+      );
+    });
+
+    // Send all emails
+    Promise.all(emailPromises)
+      .then((responses) => {
+        console.log("All emails sent successfully:", responses);
         setName("");
         setEmail("");
         setMessage("");
         setErrors({});
+        setNotification({
+          show: true,
+          message: "Thank you for reaching out! Your email has been successfully sent to our entire team. We will get back to you shortly.",
+          type: "success"
+        });
       })
       .catch((error) => {
-        console.log("Error with sending email", error);
-        alert("There was an error sending your email. Please try again later.");
+        console.log("Error with sending emails", error);
+        setNotification({
+          show: true,
+          message: "There was an error sending your email. Please try again later or contact us directly.",
+          type: "error"
+        });
       });
-    alert(
-      "Thank you for reaching out! Your email has been successfully sent. Our team will get back to you shortly."
-    );
+  };
+
+  const closeNotification = () => {
+    setNotification({ show: false, message: "", type: "success" });
   };
 
   return {
@@ -70,5 +94,7 @@ export const useForm = () => {
     setMessage,
     errors,
     sendEmail,
+    notification,
+    closeNotification,
   }
 }

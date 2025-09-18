@@ -41,6 +41,37 @@
   color: blueviolet;
 }
 
+/* Additional Emails Section */
+.additionalEmails {
+  display: block;
+  margin-top: 1.5rem;
+  font-size: 1.2rem;
+  color: #ffffffd0;
+  font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande", "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+  line-height: 1.8;
+}
+
+.emailLink {
+  color: #00d4ff;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.emailLink:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.formNote {
+  display: block;
+  margin-top: 1rem;
+  font-size: 1rem;
+  color: #ffffffb0;
+  font-style: italic;
+  font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande", "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+}
+
 .contactForm {
   display: flex;
   flex-direction: column;
@@ -179,6 +210,10 @@
   .ContactUs span {
     font-size: 1.5rem;
   }
+
+  .additionalEmails {
+    font-size: 1.1rem;
+  }
 }
 
 @media (max-width: 1024px) {
@@ -198,6 +233,10 @@
   .ContactUs span {
     font-size: 1.4rem;
   }
+
+  .additionalEmails {
+    font-size: 1rem;
+  }
 }
 
 @media (max-width: 768px) {
@@ -215,9 +254,7 @@
     margin-bottom: 0.938rem;
     border: 0.125rem solid #fffdfd;
     border-radius: 0.313rem;
-
   }
-
 
   .ContactUs h2 {
     margin-bottom: 1.875rem;
@@ -227,6 +264,10 @@
 
   .ContactUs span {
     font-size: 1.375rem;
+  }
+
+  .additionalEmails {
+    font-size: 0.95rem;
   }
 
   .viewButton {
@@ -246,5 +287,9 @@
 
   .ContactUs {
     height: 70rem;
+  }
+
+  .additionalEmails {
+    font-size: 0.9rem;
   }
 }

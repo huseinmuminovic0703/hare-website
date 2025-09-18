@@ -1,6 +1,7 @@
 import { useForm } from "../data/sendingEmail";
 import styles from "../styles/ContactWhite.module.css"
 import SocialIcons from "./SocialIcons";
+import Notification from "./Notification";
 const ContactWhite = () => {
       const {
     name,
@@ -11,16 +12,25 @@ const ContactWhite = () => {
     setMessage,
     errors,
     sendEmail,
+    notification,
+    closeNotification,
   } = useForm();
 
   return (
-    <div className={styles.contactUs} id="contactSec">
-      <h2>CONTACT</h2>
+    <>
+      <Notification
+        message={notification.message}
+        type={notification.type}
+        isVisible={notification.show}
+        onClose={closeNotification}
+      />
+      <div className={styles.contactUs} id="contactSec">
+        <h2>CONTACT</h2>
       <p className={styles.text}>
         <span>If you have a question or would like to request a quote,</span>
         <span>
           please feel free to get in contact by filling in the form below or
-          send an email to: <strong>gearmindsengineering@gmail.com</strong>
+          send an email to: <a href="mailto:info@gearminds.com" className={styles.emailLink}><strong>info@gearminds.com</strong></a>
         </span>
       </p>
       <form onSubmit={sendEmail} className={styles.contactForm}>
@@ -61,7 +71,8 @@ const ContactWhite = () => {
         </button>
       </form>
       <SocialIcons />
-    </div>
+      </div>
+    </>
   );
 };
 export default ContactWhite

@@ -111,6 +111,133 @@
   height: 5.625rem;
 }
 
+/* Team Members Section */
+.teamSection {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin: 3rem auto;
+  max-width: 90%;
+  flex-wrap: wrap;
+}
+
+.teamMemberBox {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 1rem;
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  min-width: 300px;
+  max-width: 400px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.teamMemberBox::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #00d4ff, #0099cc, #006699);
+  opacity: 0.8;
+}
+
+.teamMemberBox:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.memberImageContainer {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.memberImageContainer:hover {
+  transform: scale(1.05);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4);
+}
+
+.memberImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.harisImage {
+  object-position: center 0%;
+}
+
+.memberInfo {
+  text-align: center;
+  color: white;
+}
+
+.memberName {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  color: #ffffff;
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+}
+
+.memberRole {
+  font-size: 1rem;
+  color: #ffffffd0;
+  margin-bottom: 1.5rem;
+  font-style: italic;
+  font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande", "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+}
+
+.contactLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.emailLink, .upworkLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.2rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0.5rem;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande", "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+}
+
+.emailLink:hover, .upworkLink:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: scale(1.05);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.emailLink:focus, .upworkLink:focus {
+  outline: 2px solid #00d4ff;
+  outline-offset: 2px;
+}
+
 .scrollCircleView:hover {
   transition: transform 0.2s ease-in-out;
   transform: scale(1.12);
@@ -185,11 +312,29 @@
     font-size: 4.8em;
   }
 
-
   .aboutush2 {
     font-size: 1.35rem;
   }
 
+  .teamSection {
+    gap: 1.5rem;
+    margin: 2.5rem auto;
+  }
+
+  .teamMemberBox {
+    min-width: 280px;
+    padding: 1.8rem;
+  }
+
+  .memberImageContainer {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 1.2rem;
+  }
+
+  .harisImage {
+    object-position: center 55%;
+  }
 }
 
 @media (max-width: 1024px) {
@@ -218,13 +363,40 @@
     height: 5.625rem;
     margin-top: 4rem;
   }
+
+  .teamSection {
+    gap: 1.2rem;
+    margin: 2rem auto;
+  }
+
+  .teamMemberBox {
+    min-width: 260px;
+    padding: 1.5rem;
+  }
+
+  .memberImageContainer {
+    width: 90px;
+    height: 90px;
+    margin-bottom: 1rem;
+  }
+
+  .harisImage {
+    object-position: center 50%;
+  }
+
+  .memberName {
+    font-size: 1.3rem;
+  }
+
+  .memberRole {
+    font-size: 0.9rem;
+  }
 }
 
 @media (max-width: 768px) {
   .cube {
     width: 3.6rem;
     height: 3.6rem;
-
   }
 
   .aboutus {
@@ -238,7 +410,6 @@
 
   .aboutush2 {
     font-size: 1.2rem;
-
   }
 
   .viewButton {
@@ -248,10 +419,45 @@
     padding-bottom: 1.7rem;
   }
 
-
   .scrollIconView {
     width: 4.375rem;
     height: 4.375rem;
+  }
+
+  .teamSection {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin: 2rem auto;
+  }
+
+  .teamMemberBox {
+    min-width: 280px;
+    max-width: 350px;
+    padding: 1.5rem;
+  }
+
+  .memberImageContainer {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 0.8rem;
+  }
+
+  .harisImage {
+    object-position: center 45%;
+  }
+
+  .memberName {
+    font-size: 1.2rem;
+  }
+
+  .memberRole {
+    font-size: 0.85rem;
+  }
+
+  .emailLink, .upworkLink {
+    font-size: 0.8rem;
+    padding: 0.7rem 1rem;
   }
 }
 
@@ -280,5 +486,38 @@
     padding-right: 2rem;
     padding-top: 1.5rem;
     padding-bottom: 1.5rem;
+  }
+
+  .teamSection {
+    margin: 1.5rem auto;
+  }
+
+  .teamMemberBox {
+    min-width: 250px;
+    max-width: 320px;
+    padding: 1.2rem;
+  }
+
+  .memberImageContainer {
+    width: 70px;
+    height: 70px;
+    margin-bottom: 0.6rem;
+  }
+
+  .harisImage {
+    object-position: center 40%;
+  }
+
+  .memberName {
+    font-size: 1.1rem;
+  }
+
+  .memberRole {
+    font-size: 0.8rem;
+  }
+
+  .emailLink, .upworkLink {
+    font-size: 0.75rem;
+    padding: 0.6rem 0.8rem;
   }
 }
